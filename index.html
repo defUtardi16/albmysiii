@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Tentang Kita</title>
+<meta name="description" content="Album kecil, sejak 5 November 2026." />
+<meta name="robots" content="noindex, nofollow" />
+<meta name="theme-color" content="#EEEAE1" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 60 54'%3E%3Cpath d='M30 50 C 8 34, 2 22, 8 12 C 14 2, 26 4, 30 14 C 34 4, 46 2, 52 12 C 58 22, 52 34, 30 50Z' fill='%23F2C9B8' stroke='%23E5532D' stroke-width='4' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..600&family=Space+Grotesk:wght@500;600&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://unpkg.com/lenis@1.1.13/dist/lenis.css" />
+
+<link rel="stylesheet" href="assets/css/base.css" />
+<link rel="stylesheet" href="assets/css/components.css" />
+<link rel="stylesheet" href="assets/css/sections.css" />
+<script>document.documentElement.classList.add('js');</script>
+</head>
+
+<body class="is-locked">
+  <div class="grain" aria-hidden="true"></div>
+  <div id="progress" aria-hidden="true"></div>
+  <div class="cursor" aria-hidden="true"><span></span></div>
+  <canvas id="confetti" aria-hidden="true"></canvas>
+
+  <!-- ============ PEMBUKA ============ -->
+  <div id="intro">
+    <div class="intro-bar mono"><span>memuat foto</span><span id="loadPct">0%</span></div>
+    <div class="intro-center">
+      <p class="intro-for"><span class="hand">buat</span> <span class="intro-name" data-bind="untuk"></span></p>
+      <h1 class="intro-title">Ada yang mau<br /><span class="u-wrap">aku tunjukin.<svg class="draw u-svg" viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M4 12 C 40 6, 96 4, 146 7 C 170 8.5, 186 10, 196 8"/><path pathLength="1" vector-effect="non-scaling-stroke" d="M18 17 C 66 13, 124 12, 186 14"/></svg></span></h1>
+      <button id="openBtn" class="btn btn-ink"><span class="dot"></span>buka albumnya <span class="arr">→</span></button>
+      <p id="introHint" class="intro-hint hand" hidden>nyalain suaranya, ada lagunya</p>
+    </div>
+    <div class="intro-bar mono"><span>05.11.2026 — sekarang</span><span>tentang kita</span></div>
+    <div class="curtain c-l"></div><div class="curtain c-r"></div>
+  </div>
+
+  <!-- ============ HEADER ============ -->
+  <header class="top" id="top">
+    <div class="wrap top-in">
+      <a class="brand" href="#hero" data-scroll>
+        <svg class="brand-heart" viewBox="0 0 60 54" aria-hidden="true"><path d="M30 50 C 8 34, 2 22, 8 12 C 14 2, 26 4, 30 14 C 34 4, 46 2, 52 12 C 58 22, 52 34, 30 50Z"/></svg>
+        <span class="hand">buat <span data-bind="untuk"></span></span>
+      </a>
+      <nav class="nav" aria-label="Navigasi">
+        <a href="#cerita" data-scroll class="mono">cerita</a>
+        <a href="#kenangan" data-scroll class="mono">kenangan</a>
+        <a href="#waktu" data-scroll class="mono">waktu</a>
+        <a href="#galeri" data-scroll class="mono">galeri</a>
+        <a href="#surat" data-scroll class="mono">surat</a>
+      </nav>
+      <div class="music-wrap" id="musicWrap" hidden>
+        <button class="music" id="musicBtn" aria-label="Putar atau jeda lagu">
+          <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+          <span class="music-text"><span class="mono music-state" id="musicState">lagu</span><span class="music-title" id="musicTitle"></span></span>
+        </button>
+        <button class="music-more" id="musicMore" aria-label="Daftar lagu" hidden>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="music-list" id="musicList" hidden></div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="hero">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="mono kicker" id="heroKicker"></p>
+          <h2 class="display hero-title split" id="heroTitle"></h2>
+          <p class="lede" id="heroLede"></p>
+          <p class="hand-note" id="heroNote"></p>
+          <div class="hero-cta">
+            <a href="#cerita" data-scroll class="btn btn-ink"><span class="dot"></span>mulai baca <span class="arr">↓</span></a>
+            <span class="mono meta" id="heroMeta"></span>
+          </div>
+        </div>
+
+        <div class="stack-hero" id="heroStack">
+          <figure class="pol ph1 layer" data-depth="22"><span class="tape"></span><span class="ph"><img alt="" /></span><figcaption></figcaption></figure>
+          <figure class="pol ph2 layer" data-depth="36"><span class="tape pink"></span><span class="ph"><img alt="" /></span><figcaption></figcaption></figure>
+          <figure class="pol ph3 layer" data-depth="12"><span class="tape blue"></span><span class="ph"><img alt="" /></span><figcaption></figcaption></figure>
+          <div class="stamp layer" data-depth="28"><span class="hand">05.11</span><span class="mono">no. 01</span></div>
+          <svg class="orn star s1 layer" data-depth="50" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+          <svg class="orn star s2 layer" data-depth="30" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+          <svg class="orn heart layer" data-depth="58" viewBox="0 0 60 54" aria-hidden="true"><path d="M30 50 C 8 34, 2 22, 8 12 C 14 2, 26 4, 30 14 C 34 4, 46 2, 52 12 C 58 22, 52 34, 30 50Z"/></svg>
+          <p class="annot hand layer" data-depth="18"><span id="heroTempel"></span>
+            <svg class="draw" viewBox="0 0 80 50" aria-hidden="true"><path pathLength="1" d="M76 6 C 50 4, 22 14, 12 40"/><path pathLength="1" d="M4 30 L12 42 L22 33"/></svg>
+          </p>
+        </div>
+      </div>
+      <div class="scroll-cue mono"><span>gulir</span><i></i></div>
+    </section>
+
+    <div class="ticker" aria-hidden="true"><div class="ticker-track mono" id="ticker"></div></div>
+
+    <!-- ============ 01 · CERITA ============ -->
+    <section class="sec sec-intro" id="cerita">
+      <div class="wrap">
+        <div class="sec-top rv"><span class="mono sec-no">01 — cerita</span><span class="hand sec-hand" id="ceritaHand"></span></div>
+        <div class="sec-grid">
+          <div></div>
+          <div>
+            <h2 class="display h2 split" id="ceritaJudul"></h2>
+            <p class="lead rv" id="ceritaLead"></p>
+          </div>
+        </div>
+      </div>
+      <svg class="orn squiggle sq1" data-speed=".14" viewBox="0 0 200 40" aria-hidden="true"><path d="M2 20 C 20 2, 40 38, 60 20 S 100 2, 120 20 S 160 38, 198 20"/></svg>
+    </section>
+
+    <section class="story" id="story">
+      <div class="wrap story-inner">
+        <div class="story-left">
+          <div class="chapters" id="chapters"></div>
+          <div class="story-prog">
+            <span class="mono" id="storyIdx">01</span>
+            <span class="bar-wrap"><span class="bar" id="storyBar"></span></span>
+            <span class="mono muted" id="storyTotal">07</span>
+          </div>
+        </div>
+        <div class="story-right"><div class="sstack" id="sstack"></div></div>
+      </div>
+    </section>
+
+    <!-- ============ JEDA ============ -->
+    <section class="jeda" id="jeda">
+      <div class="jeda-sticky">
+        <p class="mono jeda-top" id="jedaTop"></p>
+        <h2 class="display jeda-line">
+          <span class="mask"><span id="jedaA"></span></span>
+          <span class="mask mask-open"><span class="jeda-old"><span id="jedaB"></span>
+            <svg class="draw scrub" viewBox="0 0 400 30" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M4 21 C 70 15, 160 12, 250 13 C 310 13.5, 362 15, 396 10"/></svg>
+            <span class="jeda-fix" id="jedaFix"></span></span></span>
+        </h2>
+        <p class="lead jeda-sub" id="jedaSub"></p>
+        <svg class="orn star js1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+        <svg class="orn heart jh1" viewBox="0 0 60 54" aria-hidden="true"><path d="M30 50 C 8 34, 2 22, 8 12 C 14 2, 26 4, 30 14 C 34 4, 46 2, 52 12 C 58 22, 52 34, 30 50Z"/></svg>
+      </div>
+    </section>
+
+    <!-- ============ 02 · KENANGAN ============ -->
+    <section class="sec" id="kenangan">
+      <div class="wrap">
+        <div class="sec-top rv"><span class="mono sec-no">02 — kenangan</span><span class="hand sec-hand" id="kenanganHand"></span></div>
+        <div class="sec-grid">
+          <div></div>
+          <div><h2 class="display h2 split" id="kenanganJudul"></h2></div>
+        </div>
+        <div class="bento" id="bento"></div>
+      </div>
+      <svg class="orn star s3" data-speed="-.16" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>
+    </section>
+
+    <!-- ============ 03 · WAKTU ============ -->
+    <section class="sec" id="waktu">
+      <div class="wrap">
+        <div class="sec-top rv"><span class="mono sec-no">03 — waktu</span><span class="hand sec-hand" id="waktuHand"></span></div>
+        <div class="sec-grid">
+          <div></div>
+          <div><h2 class="display h2 split" id="waktuJudul"></h2></div>
+        </div>
+
+        <div class="time-grid">
+          <div class="counter rv">
+            <p class="mono muted">sudah bersama selama</p>
+            <div class="units">
+              <div class="unit"><span class="num" id="cD">0</span><span class="mono l">hari</span></div>
+              <div class="unit"><span class="num" id="cH">00</span><span class="mono l">jam</span></div>
+              <div class="unit"><span class="num" id="cM">00</span><span class="mono l">menit</span></div>
+              <div class="unit"><span class="num" id="cS">00</span><span class="mono l">detik</span></div>
+            </div>
+            <p class="since" id="since"></p>
+            <div class="totals" id="totals"></div>
+
+            <div class="checklist">
+              <p class="mono muted cl-head">yang sudah &amp; yang berikutnya</p>
+              <ul id="miles"></ul>
+            </div>
+          </div>
+
+          <div class="cal rv" id="cal">
+            <span class="tape"></span>
+            <div class="cal-head">
+              <button class="cal-nav" id="calPrev" aria-label="Bulan sebelumnya">←</button>
+              <p><span class="hand cal-month" id="calMonth"></span> <span class="mono muted" id="calYear"></span></p>
+              <button class="cal-nav" id="calNext" aria-label="Bulan berikutnya">→</button>
+            </div>
+            <div class="cal-grid" id="calGrid"></div>
+            <div class="cal-legend hand">
+              <span><i class="lg-start"></i>hari pertama</span>
+              <span><i class="lg-range"></i>hari bersama</span>
+              <span><i class="lg-today"></i>hari ini</span>
+              <span><i class="lg-mile">✳</i>momen</span>
+            </div>
+            <button class="mono cal-today" id="calToday">← balik ke bulan ini</button>
+          </div>
+        </div>
+      </div>
+      <svg class="orn squiggle sq2" data-speed="-.1" viewBox="0 0 200 40" aria-hidden="true"><path d="M2 20 C 20 2, 40 38, 60 20 S 100 2, 120 20 S 160 38, 198 20"/></svg>
+    </section>
+
+    <!-- ============ 04 · GALERI (horizontal) ============ -->
+    <section class="gallery" id="galeri">
+      <div class="gal-pin">
+        <div class="wrap gal-head">
+          <div class="sec-top rv"><span class="mono sec-no">04 — galeri</span><span class="hand sec-hand" id="galeriHand"></span></div>
+          <h2 class="display h2 split" id="galeriJudul"></h2>
+        </div>
+        <div class="gal-track" id="galTrack"></div>
+      </div>
+    </section>
+
+    <!-- ============ 05 · SEMUA FOTO ============ -->
+    <section class="sec strip" id="sisanya">
+      <div class="wrap">
+        <div class="sec-top rv"><span class="mono sec-no">05 — sisanya</span><span class="hand sec-hand" id="sisanyaHand"></span></div>
+        <div class="sec-grid">
+          <div></div>
+          <div><h2 class="display h2 split" id="sisanyaJudul"></h2></div>
+        </div>
+      </div>
+      <div class="strip-rows">
+        <div class="strip-row" id="row1"></div>
+        <div class="strip-row" id="row2"></div>
+      </div>
+    </section>
+
+    <!-- ============ 06 · SURAT ============ -->
+    <section class="sec" id="surat">
+      <div class="wrap narrow">
+        <div class="sec-top rv"><span class="mono sec-no">06 — surat</span><span class="hand sec-hand" id="suratHand"></span></div>
+        <article class="letter rv" id="letter">
+          <span class="tape"></span><span class="tape pink r"></span>
+          <div class="stamp letter-stamp"><span class="hand">untukmu</span><span class="mono">no. 01</span></div>
+          <p class="mono letter-meta"><span>kepada: <span data-bind="untuk"></span></span><span id="letterDate"></span></p>
+          <h3 class="hand letter-head" id="letterHead"></h3>
+          <div class="letter-body" id="letterBody"></div>
+          <p class="hand letter-sign" id="letterSign"></p>
+          <p class="hand letter-ps" id="letterPs"></p>
+        </article>
+
+        <div class="hug rv">
+          <button class="btn btn-accent" id="hugBtn">
+            <svg width="18" height="18" viewBox="0 0 60 54" aria-hidden="true"><path d="M30 50 C 8 34, 2 22, 8 12 C 14 2, 26 4, 30 14 C 34 4, 46 2, 52 12 C 58 22, 52 34, 30 50Z" fill="currentColor"/></svg>
+            <span id="hugLabel"></span>
+          </button>
+          <div>
+            <p class="hand hug-msg" id="hugMsg"></p>
+            <p class="mono muted hug-count" id="hugCount"></p>
+          </div>
+        </div>
+      </div>
+      <svg class="orn heart h2o" data-speed=".12" viewBox="0 0 60 54" aria-hidden="true"><path d="M30 50 C 8 34, 2 22, 8 12 C 14 2, 26 4, 30 14 C 34 4, 46 2, 52 12 C 58 22, 52 34, 30 50Z"/></svg>
+    </section>
+
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-row rv">
+          <span class="hand foot-sign" id="footSign"></span>
+          <a href="#hero" data-scroll class="hand to-top">naik lagi ke atas
+            <svg class="draw" viewBox="0 0 40 50" aria-hidden="true"><path pathLength="1" d="M8 46 C 4 30, 10 14, 26 6"/><path pathLength="1" d="M16 6 L27 5 L25 16"/></svg>
+          </a>
+        </div>
+        <p class="mono muted foot-meta"><span>tentang kita</span><span id="footYear"></span></p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Foto">
+    <button class="lb-nav lb-prev mono" id="lbPrev" aria-label="Foto sebelumnya">←</button>
+    <figure class="lb-card"><span class="tape"></span><img id="lbImg" alt="" /><figcaption><span class="hand" id="lbCap"></span><span class="mono" id="lbTag"></span></figcaption></figure>
+    <button class="lb-nav lb-next mono" id="lbNext" aria-label="Foto berikutnya">→</button>
+    <button class="lb-close mono" id="lbClose">tutup ✕</button>
+  </div>
+
+  <!-- library -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+  <!-- ✏️ isi album (teks, foto, lagu) -->
+  <script src="assets/js/data.js"></script>
+
+  <!-- inti -->
+  <script src="assets/js/lib/utils.js"></script>
+  <script src="assets/js/lib/scroll.js"></script>
+
+  <!-- fitur per bagian -->
+  <script src="assets/js/modules/player.js"></script>
+  <script src="assets/js/modules/intro.js"></script>
+  <script src="assets/js/modules/header.js"></script>
+  <script src="assets/js/modules/hero.js"></script>
+  <script src="assets/js/modules/story.js"></script>
+  <script src="assets/js/modules/jeda.js"></script>
+  <script src="assets/js/modules/bento.js"></script>
+  <script src="assets/js/modules/time.js"></script>
+  <script src="assets/js/modules/gallery.js"></script>
+  <script src="assets/js/modules/letter.js"></script>
+  <script src="assets/js/modules/lightbox.js"></script>
+  <script src="assets/js/modules/cursor.js"></script>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+CARA MENAMBAHKAN LAGU
+=====================
+
+1. Taruh file lagu di folder ini (assets/music/).
+   Format paling aman untuk HP & laptop: .mp3 (boleh juga .m4a).
+   Contoh nama file: lagu-1.mp3, lagu-2.mp3, perfect.mp3
+   Pakai huruf kecil dan tanda minus, tanpa spasi.
+   GitHub membedakan huruf besar/kecil (Lagu.mp3 ≠ lagu.mp3).
+
+2. Buka assets/js/data.js, cari bagian "playlist", lalu daftarkan:
+
+   playlist: [
+     { file: "assets/music/lagu-1.mp3", judul: "Judul Lagu 1", artis: "Penyanyi 1" },
+     { file: "assets/music/lagu-2.mp3", judul: "Judul Lagu 2", artis: "Penyanyi 2" },
+   ],
+
+   Boleh satu lagu, boleh sepuluh. Urutannya = urutan diputar.
+   Setelah lagu terakhir selesai, kembali ke lagu pertama.
+
+3. Selesai. Tombol musik di kanan atas muncul sendiri, begitu juga
+   tombol "putar" di kartu lagu.
+   Kalau tidak ada lagu yang bisa diputar, tombol musik disembunyikan,
+   jadi tampilannya tetap rapi.
+
+Catatan:
+- Browser tidak mengizinkan lagu berputar sendiri. Lagu baru mulai setelah
+  tombol pembuka ditekan.
+- Saat tab ditinggal, lagu otomatis dijeda dan lanjut lagi saat kembali.
+- GitHub menolak file di atas 100 MB per file. MP3 biasa (3–10 MB) aman.
