@@ -115,7 +115,7 @@ const DATA = {
   /* ---------- JEDA (kalimat besar yang dicoret saat digulir) ---------- */
   // {hari} otomatis diganti jumlah hari sejak jadian
   jeda: {
-    atas: "jeda sebentar",
+    atas: "SEK YANKKK",
     depan: "Rasanya kayak",
     coret: "udah lama banget.",
     koreksi: "baru {hari} hari, ternyata",
