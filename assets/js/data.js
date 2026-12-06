@@ -14,7 +14,7 @@
    Lagu ada di assets/music/  (baca CARA-TAMBAH-LAGU.txt di folder itu).
    ========================================================================== */
 const DATA = {
-  untuk: "Monalisa",        // nama panggilan dia (muncul di pembuka, header, surat)
+  untuk: "Nyoooosooooo",        // nama panggilan dia (muncul di pembuka, header, surat)
   dari: "aku",              // nama kamu
 
   // Tanggal & jam jadian. +07:00 = WIB (WITA: +08:00, WIT: +09:00)
@@ -36,7 +36,7 @@ const DATA = {
     lede: "Isinya foto yang nggak sempat di-post, tanggal-tanggal yang aku ingat, dan beberapa hal yang lebih gampang ditulis daripada diomongin.",
     catatan: "masih ditulis, belum selesai",
     meta: "± 5 menit · pelan-pelan aja",
-    tempel: "yang ini favoritku",
+    tempel: "marah pertama (ga ngasih tau kalo aku kecelakaan)",
     foto: [
       { src: "assets/photos/foto-25.jpg", caption: "sore itu" },
       { src: "assets/photos/foto-07.jpg", caption: "23 nov" },
@@ -58,7 +58,7 @@ const DATA = {
         judul: "Malam itu",
         teks: "Kamis, jam sembilan malam. Nggak ada yang spesial dari jamnya, tapi sekarang aku jadi selalu ingat tiap lihat jam 21.00.",
         tangan: "jam favorit baru",
-        caption: "awalnya",
+        caption: "cantik nih yg ini",
         foto: "assets/photos/foto-04.jpg",
       },
       {
@@ -71,16 +71,16 @@ const DATA = {
       },
       {
         tanggal: "24.11.2026",
-        judul: "Jalan pulang",
-        teks: "Helm, angin malam, lampu jalan. Rutenya sama kayak biasa, tapi entah kenapa jadi terasa lebih pendek.",
-        tangan: "kok cepet banget ya",
+        judul: "Ga jadi makan di STK Ubaya",
+        teks: "Marah, mau pulang ke kos, GoFood, ak ambil alih bawa motor, Momoyo.",
+        tangan: "adu ego tuh",
         caption: "24 nov",
         foto: "assets/photos/foto-10.jpg",
       },
       {
         tanggal: "28.11.2026",
-        judul: "Malam yang ramai",
-        teks: "Kotanya lagi rame-ramenya. Aku lebih banyak lihatin kamu daripada lihat jalan.",
+        judul: "Diesnat Sialan",
+        teks: ""Bu Fauzia nya belum dataaang", "aku gabisaaa kalau jam 8", "liat find my kl tdk percaya"",
         tangan: "",
         caption: "28 nov",
         foto: "assets/photos/foto-15.jpg",
@@ -90,7 +90,7 @@ const DATA = {
         judul: "Desember",
         teks: "Bulan ganti, kebiasaan baru: ngecek HP lebih sering dari biasanya.",
         tangan: "ketahuan deh",
-        caption: "1 des",
+        caption: "Diantara Aku, Kamu, dan Lawson",
         foto: "assets/photos/foto-21.jpg",
       },
       {
@@ -106,7 +106,7 @@ const DATA = {
         judul: "Bersambung",
         teks: "Halaman berikutnya masih kosong. Aku mau ngisi bareng kamu, pelan-pelan aja.",
         tangan: "",
-        caption: "6 des",
+        caption: "Diesnat",
         foto: "assets/photos/foto-37.jpg",
       },
     ],
@@ -127,8 +127,8 @@ const DATA = {
     tangan: "sebagian. sisanya di kepala",
     judul: "Yang aku simpan.",
     momen: { foto: "assets/photos/foto-35.jpg", label: "momen favorit", caption: "ketawa yang ini." },
-    lagu: { label: "lagu kita", judul: "Judul lagunya", artis: "nama penyanyi", catatan: "diputar kalau lagi kangen" },
-    tempat: { foto: "assets/photos/foto-19.jpg", label: "tempat favorit", nama: "Nama tempatnya" },
+    lagu: { label: "lagu kita??", judul: "Belum ada lagi....", artis: "-", catatan: "diputar kalau lagi...??" },
+    tempat: { foto: "assets/photos/foto-19.jpg", label: "tempat favorit", nama: "Arah Cofee Dinoyo" },
     halKecil: {
       label: "hal kecil yang aku suka",
       daftar: ["caramu ==ketawa==", "rambut yang ((berantakan))", "selfie dari __sudut aneh__", "kacamatamu", "suara ngantukmu", "“hati-hati ya”"],
@@ -136,7 +136,7 @@ const DATA = {
     fotoCatatan: "separuhnya blur. tetap disimpan.",
     jam: { angka: "21.00", catatan: "jam favorit sejak 5 november" },
     fotoKecil: { foto: "assets/photos/foto-12.jpg", caption: "candid" },
-    fotoLebar: { foto: "assets/photos/foto-38.jpg", caption: "6 des · gaya andalan", pos: "50% 35%" },
+    fotoLebar: { foto: "assets/photos/foto-38.jpg", caption: "6 des · cantik, kaya biasanya", pos: "50% 35%" },
   },
 
   /* ---------- 03 · WAKTU ---------- */
@@ -150,15 +150,15 @@ const DATA = {
     tangan: "ketuk fotonya buat lihat lebih jelas",
     judul: "Foto favorit.",
     foto: [
-      { src: "assets/photos/foto-09.jpg", caption: "senyum yang ini", tanggal: "24.11" },
+      { src: "assets/photos/foto-09.jpg", caption: "SEREM tuh", tanggal: "24.11" },
       { src: "assets/photos/foto-18.jpg", caption: "lagi nggak sadar difoto", tanggal: "28.11" },
       { src: "assets/photos/foto-31.jpg", caption: "mode kacamata", tanggal: "05.12" },
       { src: "assets/photos/foto-28.jpg", caption: "rambut berantakan, tetap lucu", tanggal: "05.12" },
-      { src: "assets/photos/foto-26.jpg", caption: "ceria, seperti biasa", tanggal: "04.12" },
+      { src: "assets/photos/foto-26.jpg", caption: "pertama ke ergo", tanggal: "04.12" },
       { src: "assets/photos/foto-16.jpg", caption: "rame-rame", tanggal: "28.11" },
-      { src: "assets/photos/foto-05.jpg", caption: "tatapan andalan", tanggal: "21.11" },
-      { src: "assets/photos/foto-11.jpg", caption: "malu-malu", tanggal: "26.11" },
-      { src: "assets/photos/foto-23.jpg", caption: "es dan obrolan panjang", tanggal: "01.12" },
+      { src: "assets/photos/foto-05.jpg", caption: ""mateng ak yankk"", tanggal: "21.11" },
+      { src: "assets/photos/foto-11.jpg", caption: "jangan nagis lagi", tanggal: "26.11" },
+      { src: "assets/photos/foto-23.jpg", caption: "jangan pernah marah lagi", tanggal: "01.12" },
       { src: "assets/photos/foto-40.jpg", caption: "manyun", tanggal: "06.12" },
       { src: "assets/photos/foto-27.jpg", caption: "ngantuk", tanggal: "05.12" },
     ],
