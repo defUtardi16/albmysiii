@@ -80,7 +80,7 @@ const DATA = {
       {
         tanggal: "28.11.2026",
         judul: "Diesnat Sialan",
-        teks: ""Bu Fauzia nya belum dataaang", "aku gabisaaa kalau jam 8", "liat find my kl tdk percaya"",
+        teks: "“Bu Fauzia nya belum dataaang”, “aku gabisaaa kalau jam 8”, “liat find my kl tdk percaya”",
         tangan: "",
         caption: "28 nov",
         foto: "assets/photos/foto-15.jpg",
@@ -156,7 +156,7 @@ const DATA = {
       { src: "assets/photos/foto-28.jpg", caption: "rambut berantakan, tetap lucu", tanggal: "05.12" },
       { src: "assets/photos/foto-26.jpg", caption: "pertama ke ergo", tanggal: "04.12" },
       { src: "assets/photos/foto-16.jpg", caption: "rame-rame", tanggal: "28.11" },
-      { src: "assets/photos/foto-05.jpg", caption: ""mateng ak yankk"", tanggal: "21.11" },
+      { src: "assets/photos/foto-05.jpg", caption: "“mateng ak yankk”", tanggal: "21.11" },
       { src: "assets/photos/foto-11.jpg", caption: "jangan nagis lagi", tanggal: "26.11" },
       { src: "assets/photos/foto-23.jpg", caption: "jangan pernah marah lagi", tanggal: "01.12" },
       { src: "assets/photos/foto-40.jpg", caption: "manyun", tanggal: "06.12" },
