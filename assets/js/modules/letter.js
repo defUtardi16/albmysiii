@@ -11,7 +11,7 @@
     set('suratHand', S.tangan);
     set('letterHead', S.pembuka);
     set('letterDate', new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }));
-    set('letterSign', '— ' + DATA.dari);
+    set('letterSign', DATA.dari);
     $('#letterPs').innerHTML = mark(S.ps);
     const body = $('#letterBody');
     body.innerHTML = '';
@@ -27,7 +27,7 @@
       body.appendChild(p);
     });
     set('hugLabel', S.peluk.tombol);
-    set('footSign', `${DATA.penutup} — ${DATA.dari}`);
+    $('#footSign').innerHTML = `${esc(DATA.penutup)}<span class="hand">${esc(DATA.dari)}</span>`;
     set('footYear', String(new Date().getFullYear()));
     hugs();
   }
@@ -39,11 +39,11 @@
     });
   }
 
-  /* ---------- konfeti kertas & hati ---------- */
+  /* ---------- hujan kelopak & hati ---------- */
   const Confetti = (() => {
     const cv = $('#confetti'), cx = cv.getContext('2d');
     let W = 0, H = 0, dpr = 1, parts = [], running = false;
-    const COLORS = ['#F2C9B8', '#F5DDA0', '#D8E3EA', '#E5532D', '#F0B7A4', '#CFDCC4'];
+    const COLORS = ['#E9B4AE', '#F3D3CB', '#C98A93', '#D8BB85', '#F1DFB8', '#B7727A', '#FBE6DF'];
     function resize() {
       dpr = Math.min(devicePixelRatio || 1, 2);
       W = innerWidth; H = innerHeight;
@@ -70,7 +70,7 @@
         cx.translate(p.x, p.y); cx.rotate(p.rot);
         cx.fillStyle = p.c;
         if (p.heart) heart(p);
-        else { cx.scale(1, Math.cos(p.t * 2)); cx.fillRect(-p.r, -p.r * 0.6, p.r * 2, p.r * 1.2); }
+        else { cx.scale(1, Math.cos(p.t * 2)); cx.beginPath(); cx.ellipse(0, 0, p.r * 1.25, p.r * 0.7, 0, 0, Math.PI * 2); cx.fill(); }
         cx.restore();
       }
       if (parts.length) requestAnimationFrame(loop); else { running = false; cx.clearRect(0, 0, W, H); }
@@ -79,7 +79,7 @@
       if (REDUCED) n = 18;
       for (let i = 0; i < n; i++) {
         const a = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.2, sp = 5 + Math.random() * 9;
-        parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 3 + Math.random() * 5, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.25, c: COLORS[(Math.random() * COLORS.length) | 0], heart: Math.random() < 0.35, life: 1, t: Math.random() * 6 });
+        parts.push({ x, y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, r: 3 + Math.random() * 5, rot: Math.random() * 6, vr: (Math.random() - 0.5) * 0.25, c: COLORS[(Math.random() * COLORS.length) | 0], heart: Math.random() < 0.4, life: 1, t: Math.random() * 6 });
       }
       if (!running) { running = true; requestAnimationFrame(loop); }
     }
@@ -95,7 +95,7 @@
       Confetti.burst(r.left + r.width / 2, r.top + r.height / 2);
       gsap.fromTo(e.currentTarget, { scale: 0.9 }, { scale: 1, duration: 0.9, ease: 'elastic.out(1, 0.4)' });
       set('hugMsg', S.peluk.pesan[n % S.peluk.pesan.length]);
-      gsap.fromTo('#hugMsg', { y: 10, autoAlpha: 0, rotate: -6 }, { y: 0, autoAlpha: 1, rotate: -3, duration: 0.6, ease: 'back.out(2)' });
+      gsap.fromTo('#hugMsg', { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.8, ease: 'power3.out' });
       n++; store.set('album-peluk', String(n)); count();
       if (navigator.vibrate) navigator.vibrate(20);
     });

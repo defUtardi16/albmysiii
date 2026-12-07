@@ -1,5 +1,5 @@
 /* ==========================================================================
-   utils — alat bantu bersama: DOM, teks, coretan SVG, waktu, reveal
+   utils — alat bantu bersama: DOM, teks, ornamen SVG, waktu, reveal
    ========================================================================== */
 window.Album = window.Album || {};
 
@@ -19,23 +19,26 @@ window.Album = window.Album || {};
     set(k, v) { try { localStorage.setItem(k, v); } catch {} },
   };
 
-  /* ---------------- coretan tangan (SVG) ---------------- */
-  const path = (d) => `<path pathLength="1" vector-effect="non-scaling-stroke" d="${d}"/>`;
+  /* ---------------- ornamen emas (SVG yang menggambar dirinya sendiri) ---------------- */
+  const path = (d) => `<path pathLength="1" d="${d}"/>`;
   const svg = (cls, vb, paths, keep = false) =>
     `<svg class="draw ${cls}" viewBox="${vb}"${keep ? '' : ' preserveAspectRatio="none"'} aria-hidden="true">${paths.map(path).join('')}</svg>`;
+  const SPARK = 'M20 0 C21 13 27 19 40 20 C27 21 21 27 20 40 C19 27 13 21 0 20 C13 19 19 13 20 0Z';
+  const HEART = 'M30 50 C 8 34, 2 22, 8 12 C 14 2, 26 4, 30 14 C 34 4, 46 2, 52 12 C 58 22, 52 34, 30 50Z';
   const SVG = {
-    under: (cls = '') => svg(cls, '0 0 200 20', ['M4 12 C 40 6, 96 4, 146 7 C 170 8.5, 186 10, 196 8', 'M18 17 C 66 13, 124 12, 186 14']),
-    strike: (cls = '') => svg(cls, '0 0 200 20', ['M2 12 C 52 8, 124 14, 198 7', 'M10 16 C 72 10, 142 15, 190 11']),
-    circle: (cls = '') => svg(cls, '0 0 120 60', ['M64 7 C 30 3, 6 15, 7 32 C 8 49, 38 56, 68 53 C 98 50, 116 40, 113 25 C 110 11, 88 4, 46 10']),
-    ring: (cls = '') => svg(cls, '0 0 60 60', ['M35 6 C 17 3, 5 15, 6 31 C 7 46, 20 55, 34 54 C 49 53, 57 41, 55 27 C 53 13, 42 5, 24 9'], true),
-    arrow: (cls = '') => svg(cls, '0 0 64 44', ['M4 8 C 24 4, 46 12, 51 36', 'M41 28 L51 38 L58 26'], true),
-    check: (cls = '') => svg(cls, '0 0 36 36', ['M5 19 C 9 22, 12 26, 14 30 C 19 18, 25 10, 33 3'], true),
-    wave: (cls = '') => svg(cls, '0 0 300 20', ['M2 12 C 30 4, 50 18, 80 10 S 130 4, 160 11 S 220 17, 250 9 S 285 8, 298 11']),
-    star: '<svg class="orn star" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 2 C21 14 26 19 38 20 C26 21 21 26 20 38 C19 26 14 21 2 20 C14 19 19 14 20 2Z"/></svg>',
-    heart: '<svg class="orn heart" viewBox="0 0 60 54" aria-hidden="true"><path d="M30 50 C 8 34, 2 22, 8 12 C 14 2, 26 4, 30 14 C 34 4, 46 2, 52 12 C 58 22, 52 34, 30 50Z"/></svg>',
+    // garis bawah dengan ujung melingkar seperti tinta pena
+    under: (cls = '') => svg(cls, '0 0 200 24', ['M3 14 C 50 8, 110 7, 158 11 C 176 12.5, 189 15, 186 19 C 183 23, 172 19, 178 14 C 183 10, 192 9, 198 9']),
+    strike: (cls = '') => svg(cls, '0 0 200 20', ['M2 11 C 60 9, 140 12, 198 9']),
+    circle: (cls = '') => svg(cls, '0 0 120 60', ['M66 6 C 32 3, 6 14, 7 31 C 8 48, 40 56, 70 53 C 100 50, 116 40, 113 25 C 110 11, 90 4, 48 9']),
+    ring: (cls = '') => svg(cls, '0 0 60 60', ['M34 5 C 17 3, 5 15, 6 31 C 7 46, 20 55, 34 54 C 49 53, 57 41, 55 27 C 53 13, 42 5, 24 8'], true),
+    arrow: (cls = '') => svg(cls, '0 0 60 36', ['M4 18 C 18 8, 38 8, 54 18', 'M46 11 L55 18 L46 25'], true),
+    check: (cls = '') => svg(cls, '0 0 36 36', ['M7 19 C 10 22, 13 25, 15 28 C 19 18, 25 11, 32 5'], true),
+    star: `<svg class="orn star" viewBox="0 0 40 40" aria-hidden="true"><path d="${SPARK}"/></svg>`,
+    heart: `<svg class="orn heart" viewBox="0 0 60 54" aria-hidden="true"><path d="${HEART}"/></svg>`,
+    spark: `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="${SPARK}"/></svg>`,
   };
 
-  // ubah tanda khusus di teks jadi coretan
+  // ubah tanda khusus di teks jadi ornamen
   const mark = (s) => esc(s)
     .replace(/~~(.+?)\|(.+?)~~/g, (_, a, b) => `<span class="mk mk-fix"><del>${a}${SVG.strike()}</del><span class="fix">${b}</span></span>`)
     .replace(/~~(.+?)~~/g, (_, a) => `<span class="mk mk-strike">${a}${SVG.strike()}</span>`)
@@ -43,6 +46,18 @@ window.Album = window.Album || {};
     .replace(/\+\+(.+?)\+\+/g, '<span class="mk mk-hl pink">$1</span>')
     .replace(/\(\((.+?)\)\)/g, (_, a) => `<span class="mk mk-circle">${a}${SVG.circle()}</span>`)
     .replace(/__(.+?)__/g, (_, a) => `<span class="mk mk-under">${a}${SVG.under()}</span>`);
+
+  // judul: *kata* = miring. Tanpa tanda bintang, kata terakhir otomatis dimiringkan.
+  const title = (s) => {
+    const t = esc(s).trim();
+    if (t.includes('*')) return t.replace(/\*(.+?)\*/g, '<em>$1</em>');
+    const m = t.match(/^(.*\s)?(\S+)$/);
+    return m ? `${m[1] || ''}<em>${m[2]}</em>` : t;
+  };
+
+  // angka romawi untuk nomor bab
+  const roman = (n) => [[1000, 'M'], [900, 'CM'], [500, 'D'], [400, 'CD'], [100, 'C'], [90, 'XC'], [50, 'L'], [40, 'XL'], [10, 'X'], [9, 'IX'], [5, 'V'], [4, 'IV'], [1, 'I']]
+    .reduce((s, [v, r]) => { while (n >= v) { s += r; n -= v; } return s; }, '');
 
   /* ---------------- pecah judul per huruf ---------------- */
   function split(root) {
@@ -131,6 +146,6 @@ window.Album = window.Album || {};
   const ALL_PHOTOS = Array.from({ length: DATA.jumlahFoto }, (_, i) => `assets/photos/foto-${pad(i + 1)}.jpg`);
   const thumbOf = (src) => src.replace(/\/([^/]+)$/, '/thumbs/$1');
 
-  A.u = { $, $$, pad, fmt, esc, set, mark, split, show, reveal, SVG, REDUCED, FINE, store, ALL_PHOTOS, thumbOf };
+  A.u = { $, $$, pad, fmt, esc, set, mark, title, roman, split, show, reveal, SVG, REDUCED, FINE, store, ALL_PHOTOS, thumbOf };
   A.t = { START, START_DAY, SY, SM, SD, DAY, midnight, dayIndex, addDays, addMonths, longDate, monthsSince, daysTogether };
 })(window.Album);

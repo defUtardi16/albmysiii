@@ -3,21 +3,19 @@
    ========================================================================== */
 (function (A) {
   'use strict';
-  const { $, $$, esc, set, SVG, ALL_PHOTOS, thumbOf } = A.u;
+  const { $, $$, esc, set, title, SVG, ALL_PHOTOS, thumbOf } = A.u;
   const G = DATA.galeri;
-  const TAPES = ['', 'pink', 'blue'];
 
   function render() {
     set('galeriHand', G.tangan);
-    set('galeriJudul', G.judul);
-    $('#galTrack').innerHTML = G.foto.map((f, i) => `
+    $('#galeriJudul').innerHTML = title(G.judul);
+    $('#galTrack').innerHTML = G.foto.map((f) => `
       <figure class="pol gcard" data-zoom="${esc(f.src)}">
-        ${i % 2 ? '<span class="pin"></span>' : `<span class="tape ${TAPES[i % 3]}"></span>`}
         <span class="ph"><img src="${esc(f.src)}" alt="${esc(f.caption || '')}" loading="lazy" decoding="async" /></span>
         <figcaption>${esc(f.caption || '')}</figcaption>
         <span class="mono tag">${esc(f.tanggal || '')}</span>
       </figure>`).join('') +
-      `<div class="gal-end">${SVG.heart}<p class="display">${esc(G.penutup)}</p><span class="hand">— ${esc(DATA.dari)}</span></div>`;
+      `<div class="gal-end">${SVG.heart}<p class="display">${title(G.penutup)}</p><span class="hand">— ${esc(DATA.dari)}</span></div>`;
 
     // foto mendatar dapat bingkai lebih lebar
     $$('.gcard img').forEach((img) => {
@@ -27,7 +25,7 @@
 
     // strip semua foto (2 baris)
     set('sisanyaHand', DATA.sisanya.tangan);
-    set('sisanyaJudul', DATA.sisanya.judul);
+    $('#sisanyaJudul').innerHTML = title(DATA.sisanya.judul);
     const half = Math.ceil(ALL_PHOTOS.length / 2);
     const thumb = (src, i) => `<figure class="print" data-zoom="${src}" style="--r:${[-2, 1.5, -1, 2.5, -1.5, 1][i % 6]}deg"><img src="${thumbOf(src)}" data-full="${src}" alt="" loading="lazy" decoding="async" /></figure>`;
     $('#row1').innerHTML = ALL_PHOTOS.slice(0, half).map(thumb).join('');

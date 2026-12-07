@@ -3,7 +3,7 @@
    ========================================================================== */
 (function (A) {
   'use strict';
-  const { $, esc, set, pad, fmt, SVG } = A.u;
+  const { $, esc, set, pad, fmt, title, SVG } = A.u;
   const T = A.t;
   const W = DATA.waktu;
 
@@ -21,7 +21,7 @@
 
   function render() {
     set('waktuHand', W.tangan);
-    set('waktuJudul', W.judul);
+    $('#waktuJudul').innerHTML = title(W.judul);
     $('#since').innerHTML = `sejak <b>${T.longDate(T.START_DAY, true)}</b>, pukul ${pad(T.START.getHours())}.${pad(T.START.getMinutes())}`;
     const now = new Date();
     calY = now < T.START_DAY ? T.SY : now.getFullYear();
@@ -76,7 +76,7 @@
         <span class="box">${done ? SVG.check() : ''}</span>
         <span class="mi-name">${esc(m.name)}</span>
         <span class="mono mi-date">${m.date.toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })}</span>
-        <span class="hand mi-left">${done ? 'sudah' : left === 1 ? 'besok!' : `${left} hari lagi`}</span>
+        <span class="hand mi-left">${done ? 'sudah' : left === 1 ? 'besok' : `${left} hari lagi`}</span>
       </li>`;
     }).join('');
     renderCal();
@@ -111,7 +111,7 @@
       const mile = MILE_MAP.get(key(date));
       if (mile) { cls.push('mile'); title = `${mile.name}${title ? ' · ' + title : ''}`; }
       if (flash === d) cls.push('flash');
-      g += `<span class="${cls.join(' ')}" ${title ? `title="${esc(title)}"` : ''}><span>${d}</span>${ring}${mile ? '<em>✳</em>' : ''}</span>`;
+      g += `<span class="${cls.join(' ')}" ${title ? `title="${esc(title)}"` : ''}><span>${d}</span>${ring}${mile ? '<em>✦</em>' : ''}</span>`;
     }
     $('#calGrid').innerHTML = g;
     $('#calPrev').disabled = calY < T.SY || (calY === T.SY && calM <= T.SM - 1);

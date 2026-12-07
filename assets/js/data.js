@@ -40,7 +40,7 @@ const DATA = {
     foto: [
       { src: "assets/photos/foto-25.jpg", caption: "sore itu" },
       { src: "assets/photos/foto-07.jpg", caption: "23 nov" },
-      { src: "assets/photos/foto-36.jpg", caption: "28 nov", pos: "50% 30%" },
+      { src: "assets/photos/foto-36.jpg", caption: "6 des", pos: "50% 30%" },
     ],
   },
 
@@ -115,7 +115,7 @@ const DATA = {
   /* ---------- JEDA (kalimat besar yang dicoret saat digulir) ---------- */
   // {hari} otomatis diganti jumlah hari sejak jadian
   jeda: {
-    atas: "SEK YANKKK",
+    atas: "jeda sebentar",
     depan: "Rasanya kayak",
     coret: "udah lama banget.",
     koreksi: "baru {hari} hari, ternyata",

@@ -23,7 +23,7 @@
     };
     const go = (d) => {
       i = (i + d + list.length) % list.length;
-      gsap.fromTo('.lb-card', { x: 40 * d, rotate: -2 + d * 2, autoAlpha: 0 }, { x: 0, rotate: -1.5, autoAlpha: 1, duration: 0.5, ease: 'power3.out' });
+      gsap.fromTo('.lb-card', { x: 40 * d, autoAlpha: 0 }, { x: 0, autoAlpha: 1, duration: 0.6, ease: 'power3.out' });
       show();
     };
     function openAt(src) {
